@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopVista – Premium Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">🛍️</div>
+      <h1>ShopVista</h1>
+      <p>Premium Shopping Experience</p>
+    </div>
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('signup')">Create Account</button>
+    </div>
+    <div id="auth-alert" class="alert"></div>
+    <div id="login-form">
+      <div class="form-group"><label>Email Address</label><input type="email" id="login-email" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="••••••••"/></div>
+      <button class="btn-primary" id="login-btn" onclick="handleLogin()">Sign In</button>
+    </div>
+    <div id="signup-form" class="hidden">
+      <div class="form-group"><label>Full Name</label><input type="text" id="signup-name" placeholder="Your Name"/></div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="signup-email" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signup-password" placeholder="Min 6 characters"/></div>
+      <button class="btn-primary" id="signup-btn" onclick="handleSignup()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div id="main-app" class="hidden">
+  <nav>
+    <div class="nav-logo">🛍️ ShopVista</div>
+    <div class="nav-right">
+      <div class="user-pill">
+        <div class="avatar" id="user-avatar">?</div>
+        <span id="user-email-nav">...</span>
+      </div>
+      <button class="btn-nav btn-gold" onclick="openAdmin()">⚙ Admin</button>
+      <button class="btn-nav btn-ghost" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">✦ New Collection 2026</div>
+    <h2>Curated for the<br/>Discerning Taste</h2>
+    <p>Discover handpicked products that redefine luxury and everyday elegance.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num" id="stat-products">0</div><div class="lbl">Products</div></div>
+      <div class="stat"><div class="num">4.9★</div><div class="lbl">Rating</div></div>
+      <div class="stat"><div class="num">24h</div><div class="lbl">Delivery</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Our <span>Collection</span></h2>
+    <div class="products-grid" id="products-grid">
+      <div class="empty-state"><div class="icon">🛒</div><p>Loading products...</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🛍️ ShopVista</h3>
+        <p>Your premium destination for curated luxury products. Quality you can trust, elegance you can feel.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">New Arrivals</a><a href="#">Best Sellers</a><a href="#">Sale</a><a href="#">Collections</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a><a href="#">Returns</a><a href="#">Shipping</a><a href="#">Track Order</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ShopVista · Crafted with ♥ · All rights reserved.</div>
+  </footer>
+</div>
+
+<div id="admin-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>⚙ Admin Panel</h3>
+      <button class="modal-close" onclick="closeAdmin()">×</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" id="tab-add-btn" onclick="switchAdminTab('add')">➕ Add Product</button>
+      <button class="admin-tab" id="tab-list-btn" onclick="switchAdminTab('list')">📦 Manage (<span id="p-count">0</span>)</button>
+    </div>
+
+    <div id="admin-add-tab">
+      <div id="admin-alert" class="alert"></div>
+      <div id="edit-banner" class="edit-banner hidden">
+        <span>✏️ Editing product — update the fields and save</span>
+        <button class="btn-cancel-edit" onclick="cancelEdit()" title="Cancel">×</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Product Name *</label><input type="text" id="p-name" placeholder="e.g. Leather Watch"/></div>
+        <div class="form-group"><label>Category</label><input type="text" id="p-cat" placeholder="e.g. Accessories"/></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea id="p-desc" placeholder="Short description..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Price (PKR) *</label><input type="number" id="p-price" placeholder="e.g. 4500"/></div>
+        <div class="form-group"><label>Emoji Icon</label><input type="text" id="p-emoji" placeholder="e.g. ⌚"/></div>
+      </div>
+      <div class="form-group"><label>Image URL (optional)</label><input type="text" id="p-img" placeholder="https://..."/></div>
+      <button class="btn-primary" id="save-btn" onclick="saveProduct()">➕ Add Product</button>
+    </div>
+
+    <div id="admin-list-tab" class="hidden">
+      <div class="search-box">
+        <input type="text" id="admin-search" placeholder="Search by name or category..." oninput="filterAdminList()"/>
+      </div>
+      <div id="admin-product-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
